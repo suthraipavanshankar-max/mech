@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Motorcycle mechanic at work</title>
+  <desc id="desc">A mechanic inspects a green motorcycle in a tidy repair shop.</desc>
+  <rect width="1200" height="800" fill="#e9eee7"/>
+  <path d="M0 615h1200v185H0z" fill="#d4ddd3"/>
+  <path d="M0 615h1200" stroke="#a6b1a7" stroke-width="4"/>
+  <path d="M82 100h190v340H82z" fill="#f7f5ec"/>
+  <path d="M107 126h140v276H107z" fill="#d5e5e3"/>
+  <path d="M177 126v276M107 264h140" stroke="#f7f5ec" stroke-width="12"/>
+  <path d="M1020 92h110v420h-110z" fill="#d6ded4"/>
+  <path d="M1040 125h70M1040 169h70M1040 213h70M1040 257h70" stroke="#aab6ab" stroke-width="8"/>
+  <ellipse cx="580" cy="680" rx="390" ry="24" fill="#c2cec3"/>
+  <g fill="#25352e" stroke="#18261f" stroke-width="8">
+    <circle cx="360" cy="565" r="118"/>
+    <circle cx="790" cy="565" r="118"/>
+  </g>
+  <g fill="none" stroke="#9daaa0" stroke-width="9">
+    <circle cx="360" cy="565" r="91"/>
+    <circle cx="790" cy="565" r="91"/>
+  </g>
+  <g stroke="#64736a" stroke-width="4" opacity=".9">
+    <path d="M360 474v182M269 565h182M296 501l128 128M424 501 296 629"/>
+    <path d="M790 474v182M699 565h182M726 501l128 128M854 501 726 629"/>
+  </g>
+  <g fill="none" stroke="#26352e" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m360 565 194-45 100 52 136-7" stroke-width="23"/>
+    <path d="m554 520 45-107 117 0 74 152" stroke-width="20"/>
+    <path d="m770 401 42-35 42 13-64 17" stroke-width="14"/>
+    <path d="m786 418 34 137M758 402l-26-29" stroke-width="15"/>
+    <path d="m480 418 93-4 24 16-116 5z" stroke-width="7"/>
+    <path d="m493 407 76-5 20 14-99 4z" stroke-width="10"/>
+  </g>
+  <path d="M500 440c28-49 76-74 133-66l94 22 17 46-69 56-125 2-57-30z" fill="#34714f" stroke="#26352e" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M561 438c22-25 58-38 91-31l43 10-31 34-88 8z" fill="#d6ef77"/>
+  <path d="M571 505h111l-20 72h-91l-26-32z" fill="#56675c" stroke="#26352e" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M588 521h75m-88 18h98m-80 18h68" stroke="#aebbb0" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="625" cy="540" r="23" fill="#34443b"/>
+  <path d="M346 430h103l26 16H356z" fill="#26352e"/>
+  <path d="M642 582h104l46-32" fill="none" stroke="#d98654" stroke-width="13" stroke-linecap="round"/>
+  <path d="m747 548 43 2" stroke="#26352e" stroke-width="13" stroke-linecap="round"/>
+  <path d="m817 527 19 18-21 17-17-20z" fill="#d6ef77" stroke="#26352e" stroke-width="6"/>
+  <path d="M1013 331c-7 37-28 61-58 65l-45 77 19 93-42 9-41-100 35-102c10-38 41-66 84-71z" fill="#34714f" stroke="#26352e" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="970" cy="270" r="43" fill="#bf7958" stroke="#26352e" stroke-width="9"/>
+  <path d="M930 269c3-39 28-62 66-57l35 21-8 25-42-10-19 22z" fill="#26352e"/>
+  <path d="m929 404-71 24-89-17" fill="none" stroke="#bf7958" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m774 411-30-13" fill="none" stroke="#26352e" stroke-width="17" stroke-linecap="round"/>
+  <path d="m946 560 57 13 34 70-33 12-60-45-67-17" fill="#26352e" stroke="#26352e" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m938 595-64 38-79 7-5 19h111l80-39" fill="#26352e" stroke="#26352e" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M1000 638h74l24 17h-108zM773 640h79l8 17h-95z" fill="#26352e"/>
+</svg>

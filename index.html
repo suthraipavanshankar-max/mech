@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Mech — Motorcycle mechanics near you</title>
+  <meta name="description" content="Find a motorcycle mechanic near you and send a service request online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f5f0;
+      --ink: #1d2822;
+      --muted: #6f7770;
+      --line: #dedfd8;
+      --green: #245c43;
+      --green-dark: #193e2e;
+      --lime: #d6ef77;
+      --orange: #e8794c;
+      --white: #fff;
+      --display: "Space Grotesk", sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .shell { max-width: 1280px; margin: auto; padding: 0 42px; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 23px var(--display); letter-spacing: -.8px; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--lime); }
+    .brand-mark svg { width: 19px; }
+    .nav { display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 600; }
+    .nav a:not(.button):hover { color: var(--green); }
+    .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 0; border-radius: 4px; background: var(--green); color: var(--white); font-size: 13px; font-weight: 700; transition: background .2s, transform .2s; }
+    .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .button svg { width: 16px; height: 16px; }
+    .button-quiet { color: var(--ink); background: transparent; padding: 0 4px; }
+    .button-quiet:hover { color: var(--green); background: transparent; }
+    .button-outline { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .button-outline:hover { background: var(--white); color: var(--ink); }
+    .menu-button { display: none; border: 0; background: transparent; padding: 8px; color: var(--ink); }
+    .hero { display: grid; grid-template-columns: 1.06fr .94fr; min-height: 478px; margin: 30px 0 60px; overflow: hidden; background: var(--green); border-radius: 5px; color: white; }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 55px 8% 55px 9%; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 540px; margin: 22px 0 18px; font: 600 clamp(38px, 4.1vw, 57px)/1.04 var(--display); letter-spacing: -2px; }
+    .hero-copy > p { max-width: 390px; margin-bottom: 28px; color: #d9e4dc; font-size: 15px; line-height: 1.65; }
+    .search-form { display: flex; width: min(100%, 470px); gap: 8px; padding: 6px; border-radius: 5px; background: white; }
+    .search-form label { flex: 1; display: flex; align-items: center; gap: 9px; padding: 0 8px; color: var(--muted); }
+    .search-form svg { width: 18px; flex: 0 0 auto; }
+    .search-form input { width: 100%; min-width: 0; height: 42px; border: 0; outline: 0; color: var(--ink); font-size: 13px; }
+    .search-form input::placeholder { color: #8a928b; }
+    .search-form .button { min-height: 42px; padding: 0 15px; }
+    .hero-image { position: relative; min-height: 360px; background: #e7ebe2 url("https://images.unsplash.com/photo-1623220988124-bcd1bad9a408?auto=format&fit=crop&w=1400&q=85") center / cover no-repeat; }
+    .hero-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,50,35,.28), transparent 60%), linear-gradient(0deg, rgba(20,30,22,.24), transparent 50%); }
+    .image-caption { position: absolute; z-index: 1; right: 22px; bottom: 20px; color: white; font-size: 11px; text-shadow: 0 1px 5px #222; }
+    .trust-row { display: flex; align-items: center; gap: 10px; margin-top: 19px; color: #d8e2da; font-size: 11px; }
+    .trust-stars { color: var(--lime); letter-spacing: 2px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
+    .section-heading .eyebrow { color: var(--green); }
+    .section-heading h2 { margin: 11px 0 0; font: 600 30px/1.1 var(--display); letter-spacing: -1px; }
+    .section-heading p { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .filters { display: flex; align-items: center; gap: 8px; margin: 22px 0; overflow-x: auto; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-chip { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: #59645d; font-size: 12px; font-weight: 600; }
+    .filter-chip:hover, .filter-chip.active { border-color: var(--green); background: var(--green); color: white; }
+    .directory-meta { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+    .directory-meta strong { color: var(--ink); }
+    .mechanic-list { border-top: 1px solid var(--line); }
+    .mechanic { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 20px 2px; border-bottom: 1px solid var(--line); animation: rise .4s both; }
+    .avatar { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #e6e9dc; color: var(--green); font: 600 19px var(--display); }
+    .mechanic:nth-child(even) .avatar { background: #f1e2d7; color: #a64e32; }
+    .mechanic-main { min-width: 0; }
+    .name-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .name-line h3 { margin: 0; font: 600 18px var(--display); }
+    .verified { display: inline-flex; align-items: center; gap: 4px; color: var(--green); font-size: 10px; font-weight: 700; }
+    .verified svg { width: 13px; }
+    .mechanic-detail { margin: 6px 0 9px; color: var(--muted); font-size: 12px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 4px 8px; border-radius: 2px; background: #ebede6; color: #4a554d; font-size: 10px; font-weight: 600; }
+    .mechanic-side { display: flex; align-items: center; gap: 22px; }
+    .rating { text-align: right; white-space: nowrap; font-size: 12px; font-weight: 700; }
+    .rating span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 400; }
+    .rating-star { color: #db8841; }
+    .empty-state { padding: 36px 0; color: var(--muted); font-size: 14px; }
+    .how-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; padding: 75px 0 80px; margin-top: 35px; border-top: 1px solid var(--line); }
+    .how-section h2 { max-width: 330px; margin: 12px 0; font: 600 35px/1.08 var(--display); letter-spacing: -1.2px; }
+    .how-section .intro { max-width: 320px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { padding-top: 3px; border-top: 2px solid var(--green); }
+    .step-num { display: block; margin: 14px 0 22px; color: #90a197; font: 500 13px var(--display); }
+    .step h3 { margin-bottom: 8px; font: 600 16px var(--display); }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .mechanic-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 27px 30px; margin-bottom: 56px; background: var(--lime); }
+    .mechanic-cta h2 { margin: 0 0 5px; font: 600 22px var(--display); letter-spacing: -.5px; }
+    .mechanic-cta p { margin: 0; color: #475541; font-size: 12px; }
+    .mechanic-cta .button { background: var(--ink); }
+    .mechanic-cta .button:hover { background: #33423a; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 15px; color: var(--muted); font-size: 11px; }
+    .footer-brand { color: var(--ink); font: 700 16px var(--display); }
+    .modal-backdrop { position: fixed; z-index: 5; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 25, 19, .56); }
+    .modal-backdrop.open { display: flex; }
+    .modal { position: relative; width: min(100%, 500px); max-height: min(90vh, 760px); overflow: auto; padding: 30px; background: var(--paper); box-shadow: 0 18px 70px #14271e40; animation: rise .18s ease-out; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); }
+    .modal-close svg { width: 16px; }
+    .modal-kicker { margin: 0 0 8px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
+    .modal h2 { margin: 0 40px 8px 0; font: 600 27px/1.12 var(--display); letter-spacing: -.7px; }
+    .modal-intro { margin: 0 0 23px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin-bottom: 20px; background: #e9e9e1; }
+    .role-switch button { min-height: 37px; border: 0; background: transparent; color: #59645d; font-size: 12px; font-weight: 600; }
+    .role-switch button.selected { background: white; color: var(--ink); box-shadow: 0 1px 4px #18271b16; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #46534b; font-size: 11px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid #d5d9d1; border-radius: 2px; outline: none; background: white; color: var(--ink); font-size: 12px; }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 2px #245c4316; }
+    .form-note { margin: 15px 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .form-submit { width: 100%; margin-top: 3px; }
+    .toast { position: fixed; z-index: 8; right: 24px; bottom: 24px; max-width: min(390px, calc(100% - 48px)); padding: 14px 18px; background: var(--ink); color: white; box-shadow: 0 8px 30px #15251c30; font-size: 13px; animation: rise .2s ease-out; }
+    .toast[hidden] { display: none; }
+    .chat-launcher { position: fixed; z-index: 4; right: 24px; bottom: 24px; min-height: 50px; display: inline-flex; align-items: center; gap: 10px; padding: 0 17px; border: 0; border-radius: 4px; background: var(--green); color: white; box-shadow: 0 5px 20px #14271e30; font-size: 13px; font-weight: 700; }
+    .chat-launcher:hover { background: var(--green-dark); }
+    .chat-launcher svg { width: 19px; height: 19px; }
+    .chat-window { position: fixed; z-index: 6; right: 24px; bottom: 86px; width: min(390px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 110px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: white; box-shadow: 0 14px 50px #14271e35; }
+    .chat-window[hidden] { display: none; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; background: var(--green); color: white; }
+    .chat-agent { display: flex; align-items: center; gap: 10px; }
+    .chat-agent-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--green-dark); }
+    .chat-agent-mark svg { width: 19px; }
+    .chat-agent strong { display: block; font: 600 14px var(--display); }
+    .chat-agent small { display: block; margin-top: 3px; color: #d7e4dc; font-size: 10px; }
+    .chat-close { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 3px; background: transparent; color: white; }
+    .chat-close:hover { background: #ffffff20; }
+    .chat-close svg { width: 17px; }
+    .chat-messages { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; overflow-y: auto; padding: 18px 15px; background: #fafaf7; }
+    .chat-bubble { max-width: 88%; padding: 11px 12px; border: 1px solid #e6e8e1; border-radius: 3px 12px 12px 12px; background: white; color: var(--ink); font-size: 12px; line-height: 1.55; white-space: pre-line; }
+    .chat-bubble.user { align-self: flex-end; border-color: var(--green); border-radius: 12px 3px 12px 12px; background: var(--green); color: white; }
+    .chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 15px 12px; background: #fafaf7; }
+    .chat-suggestions[hidden] { display: none; }
+    .chat-suggestions button { min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; background: white; color: #536057; font-size: 10px; }
+    .chat-suggestions button:hover { border-color: var(--green); color: var(--green); }
+    .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: white; }
+    .chat-form input { flex: 1; min-width: 0; height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 3px; outline: 0; font-size: 12px; }
+    .chat-form input:focus { border-color: var(--green); }
+    .chat-form button { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 3px; background: var(--green); color: white; }
+    .chat-form button:hover { background: var(--green-dark); }
+    .chat-form button svg { width: 18px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 800px) {
+      .shell { padding: 0 24px; }
+      .nav { gap: 20px; }
+      .hero { grid-template-columns: 1fr .75fr; min-height: 430px; }
+      .hero-copy { padding: 42px 7%; }
+      .how-section { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 620px) {
+      .shell { padding: 0 17px; }
+      .topbar { height: 64px; }
+      .brand { font-size: 21px; }
+      .menu-button { display: grid; }
+      .nav { position: absolute; z-index: 3; top: 63px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 17px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav.open { display: flex; }
+      .nav a { padding: 13px 4px; }
+      .nav .button { justify-content: center; margin-top: 5px; }
+      .hero { display: flex; flex-direction: column; margin: 17px 0 44px; }
+      .hero-copy { padding: 35px 22px 27px; }
+      h1 { max-width: 440px; margin: 16px 0 13px; font-size: 42px; letter-spacing: -1.8px; }
+      .hero-copy > p { margin-bottom: 20px; font-size: 13px; }
+      .search-form { gap: 3px; }
+      .search-form .button { padding: 0 10px; font-size: 12px; }
+      .search-form input { font-size: 12px; }
+      .trust-row { flex-wrap: wrap; }
+      .hero-image { min-height: 215px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .section-heading h2 { font-size: 27px; }
+      .mechanic { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 17px 0; }
+      .avatar { width: 46px; height: 46px; font-size: 16px; }
+      .mechanic-side { grid-column: 2; justify-content: space-between; width: 100%; margin-top: 1px; }
+      .rating { text-align: left; }
+      .name-line h3 { font-size: 16px; }
+      .mechanic-detail { font-size: 11px; }
+      .how-section { padding: 55px 0; }
+      .how-section h2 { font-size: 31px; }
+      .steps { grid-template-columns: 1fr; gap: 19px; }
+      .step { display: grid; grid-template-columns: 32px 1fr; column-gap: 8px; }
+      .step-num { grid-row: span 2; margin: 12px 0 0; }
+      .step h3 { margin: 10px 0 4px; }
+      .step p { padding-bottom: 3px; }
+      .mechanic-cta { align-items: flex-start; flex-direction: column; padding: 22px; margin-bottom: 40px; }
+      .footer-row { min-height: 70px; flex-wrap: wrap; padding: 15px 0; }
+      .modal { padding: 25px 20px; }
+      .chat-launcher { right: 16px; bottom: 16px; }
+      .chat-window { right: 10px; bottom: 76px; width: calc(100vw - 20px); height: min(560px, calc(100dvh - 92px)); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="Mech home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3.1 3.1-3-3 3.1-3.1Z"/></svg></span>
+        mech
+      </a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="#mechanics">Find a mechanic</a>
+        <button class="button button-quiet" type="button" data-action="signin">Sign in</button>
+        <button class="button" type="button" data-action="register-mechanic">Mechanic sign up</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Motorcycle service, made simple</span>
+        <h1 id="hero-title">Find a motorcycle mechanic near you.</h1>
+        <p>Search local motorcycle shops and send a service request in minutes.</p>
+        <form class="search-form" id="searchForm">
+          <label for="locationSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><input id="locationSearch" type="search" placeholder="Enter your city or postcode" autocomplete="postal-code" aria-label="City or postcode"></label>
+          <button class="button" type="submit">Find a shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </form>
+        <div class="trust-row"><span>Local motorcycle shops · Easy service requests</span></div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Motorcycle mechanic servicing a motorcycle"><span class="image-caption">Mech · Motorcycle service</span></div>
+    </section>
+
+    <section id="mechanics" aria-labelledby="directory-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">Local service shops</span><h2 id="directory-title">Motorcycle mechanics</h2></div>
+        <p>Find a shop for maintenance, repairs, and diagnostics.</p>
+      </div>
+      <div class="filters" id="filters" aria-label="Filter mechanics by service">
+        <button class="filter-chip active" type="button" data-filter="All services">All services</button>
+        <button class="filter-chip" type="button" data-filter="Oil service">Oil service</button>
+        <button class="filter-chip" type="button" data-filter="Engine repair">Engine repair</button>
+        <button class="filter-chip" type="button" data-filter="Brakes">Brakes</button>
+        <button class="filter-chip" type="button" data-filter="Tyres">Tyres</button>
+      </div>
+      <div class="directory-meta"><span id="resultCount"><strong>3 mechanics</strong> near you</span><span>Motorcycle repair and servicing</span></div>
+      <div class="mechanic-list" id="mechanicList" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer><div class="shell footer-row"><span class="footer-brand">mech</span><span>Motorcycle service, made simple.</span><span>Created by PAVAN SHANKAR SUTHRAI</span><span>© <span id="year"></span> Mech</span></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Close dialog" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-controls="motorcycleChat" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg><span>Motorcycle help</span></button>
+  <section class="chat-window" id="motorcycleChat" aria-label="Motorcycle help chatbot" hidden>
+    <header class="chat-header">
+      <div class="chat-agent"><span class="chat-agent-mark" aria-hidden="true">M</span><span><strong>Mech assistant</strong><small>Motorcycle questions only</small></span></div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close motorcycle help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions text"><div class="chat-bubble">Ask about motorcycle maintenance, repairs, parts, or service.</div></div>
+    <div class="chat-suggestions" id="chatSuggestions"><button type="button" data-chat-prompt="My motorcycle won't start. What should I check?">Won't start</button><button type="button" data-chat-prompt="When should I change my motorcycle oil?">Oil service</button><button type="button" data-chat-prompt="How do I check my motorcycle tires?">Tire check</button></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" type="text" autocomplete="off" placeholder="Ask about your motorcycle..." aria-label="Ask a motorcycle question"><button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m21 3-7.5 18-3.5-7-7-3.5L21 3Z"/><path d="M10 14 21 3"/></svg></button></form>
+  </section>
+
+  <script>
+    const starterMechanics = [
+      { id: "m1", name: "Alex Morgan", shop: "Northside Motorworks", location: "Eastside · 1.2 mi", rating: "4.9", reviews: "86 reviews", services: ["Oil service", "Brakes", "Engine repair"], initials: "AM", verified: true },
+      { id: "m2", name: "Jordan Reyes", shop: "City Moto Garage", location: "Downtown · 2.4 mi", rating: "5.0", reviews: "52 reviews", services: ["Electrical", "Tyres", "Oil service"], initials: "JR", verified: true },
+      { id: "m3", name: "Sam Taylor", shop: "Road Ready Motorcycle Service", location: "North Loop · 3.1 mi", rating: "4.8", reviews: "113 reviews", services: ["Brakes", "Engine repair", "Tyres"], initials: "ST", verified: true }
+    ];
+    const getStored = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+    };
+    let mechanics = [...starterMechanics, ...getStored("mech-motorcycle-mechanics", [])];
+    let currentUser = getStored("mech-motorcycle-user", null);
+    let activeFilter = "All services";
+    let activeLocation = "";
+    let pendingMechanicId = null;
+    let toastTimer;
+
+    const mechanicList = document.getElementById("mechanicList");
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalContent = document.getElementById("modalContent");
+    const chatWindow = document.getElementById("motorcycleChat");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatLauncher = document.getElementById("chatLauncher");
+    const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+
+    function getMotorcycleAnswer(question) {
+      const text = question.toLowerCase();
+      const motorcycleTopic = /\b(motorcycle|motorcycles|motorbike|motorbikes|motor bike|motor bikes|moto|moped|scooter|dirt bike|dirt bikes|sportbike|sport bike|cruiser|atv|quad bike)\b/i;
+      if (!motorcycleTopic.test(text)) return "I can only help with motorcycle and motorbike questions. Ask about servicing, tires, brakes, batteries, chains, or starting problems.";
+      if (/won.t start|starting|start problem|starter|crank|ignition/.test(text)) return "Check the kill switch, side stand position, fuel level, and battery connections, then follow your owner's manual. If it still won't start, avoid repeated cranking and contact a motorcycle mechanic.";
+      if (/tire|tyre|wheel|puncture|pressure/.test(text)) return "Check tire pressure when the tires are cold, using the pressure in your owner's manual or the motorcycle's label. Look for cracks, bulges, embedded objects, or worn tread. Don't ride on a damaged or under-inflated tire; ask a shop to inspect it.";
+      if (/brake|stopping/.test(text)) return "Check the brake fluid level only as described in your owner's manual and look for leaks or damage. If a lever feels soft, braking changes, or you hear grinding, don't ride the motorcycle until a qualified mechanic inspects it.";
+      if (/chain|sprocket/.test(text)) return "Check chain slack and lubrication using the measurement and procedure in your motorcycle's manual. Keep fingers clear of moving parts, and never run the engine with the wheel turning on a stand. Replace badly worn or damaged chain and sprockets as a set at a shop.";
+      if (/battery|electrical|light|fuse/.test(text)) return "If the motorcycle won't power on, check the owner's manual for the correct fuse and battery procedure. Don't bridge terminals or use a damaged battery. If wiring is hot, damaged, or smells burnt, stop and have a mechanic inspect it.";
+      if (/oil|service|maintenance|interval|change/.test(text)) return "Follow the oil type, level-check procedure, and service interval in your owner's manual. Use the specified motorcycle oil and dispose of used oil properly. If you notice a leak, warning light, or unusual engine noise, contact a shop.";
+      if (/mechanic|shop|repair|contact|find/.test(text)) return "Browse the motorcycle mechanics listed on this page, filter by service, and choose “Contact mechanic” to send a service request.";
+      return "I can help with motorcycle servicing, tires, brakes, batteries, chains, and starting problems. What is happening with your motorcycle?";
+    }
+
+    function sendChatMessage(question) {
+      const text = question.trim();
+      if (!text) return;
+      const addBubble = (message, sender) => {
+        const bubble = document.createElement("div");
+        bubble.className = `chat-bubble${sender === "user" ? " user" : ""}`;
+        bubble.textContent = message;
+        chatMessages.appendChild(bubble);
+      };
+      addBubble(text, "user");
+      addBubble(getMotorcycleAnswer(text), "assistant");
+      document.getElementById("chatSuggestions").hidden = true;
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      chatInput.value = "";
+    }
+
+    chatLauncher.addEventListener("click", () => {
+      const opening = chatWindow.hidden;
+      chatWindow.hidden = !opening;
+      chatLauncher.setAttribute("aria-expanded", String(opening));
+      if (opening) chatInput.focus();
+    });
+    document.getElementById("chatClose").addEventListener("click", () => {
+      chatWindow.hidden = true;
+      chatLauncher.setAttribute("aria-expanded", "false");
+      chatLauncher.focus();
+    });
+    document.getElementById("chatForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendChatMessage(chatInput.value);
+    });
+    document.getElementById("chatSuggestions").addEventListener("click", (event) => {
+      const prompt = event.target.closest("[data-chat-prompt]");
+      if (prompt) sendChatMessage(prompt.dataset.chatPrompt);
+    });
+
+    function renderMechanics() {
+      const visible = mechanics.filter((mechanic) => activeFilter === "All services" || mechanic.services.includes(activeFilter));
+      document.getElementById("resultCount").innerHTML = `<strong>${visible.length} ${visible.length === 1 ? "mechanic" : "mechanics"}</strong>${activeLocation ? ` for ${esc(activeLocation)}` : " near you"}`;
+      if (!visible.length) {
+        mechanicList.innerHTML = '<div class="empty-state">No mechanics listed for this service yet. Try another filter or check back soon.</div>';
+        return;
+      }
+      mechanicList.innerHTML = visible.map((mechanic, index) => `
+        <article class="mechanic" style="animation-delay:${index * 55}ms">
+          <div class="avatar" aria-hidden="true">${esc(mechanic.initials || mechanic.name.split(" ").map((part) => part[0]).join("").slice(0, 2))}</div>
+          <div class="mechanic-main">
+            <div class="name-line"><h3>${esc(mechanic.name)}</h3>${mechanic.verified ? '<span class="verified"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 8 3.2 3.2L13 4.5"/></svg>Verified mechanic</span>' : ""}</div>
+            <p class="mechanic-detail">${esc(mechanic.shop)} · ${esc(mechanic.location)}</p>
+            <div class="tag-row">${mechanic.services.map((service) => `<span class="tag">${esc(service)}</span>`).join("")}</div>
+          </div>
+          <div class="mechanic-side"><div class="rating"><span class="rating-star">★</span> ${esc(mechanic.rating || "New")}${mechanic.reviews ? `<span>${esc(mechanic.reviews)}</span>` : "<span>New listing</span>"}</div><button class="button button-outline" type="button" data-book="${esc(mechanic.id)}">Contact mechanic</button></div>
+        </article>`).join("");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    }
+
+    function openModal(content) {
+      modalContent.innerHTML = content;
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      const firstInput = modalContent.querySelector("input, button, select, textarea");
+      if (firstInput) firstInput.focus();
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function registrationForm(role = "customer", mode = "register") {
+      const isMechanic = role === "mechanic";
+      const isSignin = mode === "signin";
+      openModal(`
+        <p class="modal-kicker">${isSignin ? "Welcome back" : "Join the neighborhood"}</p>
+        <h2 id="modalTitle">${isSignin ? "Sign in to Mech" : isMechanic ? "Create mechanic profile" : "Create customer account"}</h2>
+        <p class="modal-intro">${isSignin ? "Enter your registered email to continue." : isMechanic ? "List your motorcycle shop and services." : "Register to contact motorcycle mechanics and manage service requests."}</p>
+        ${!isSignin ? `<div class="role-switch" role="group" aria-label="Account type"><button type="button" data-role="customer" class="${isMechanic ? "" : "selected"}">Customer</button><button type="button" data-role="mechanic" class="${isMechanic ? "selected" : ""}">Mechanic</button></div>` : ""}
+        <form id="accountForm" data-role-value="${role}" data-mode="${mode}">
+          <div class="form-grid">
+            ${!isSignin ? '<div class="field full"><label for="accountName">Your name</label><input id="accountName" name="name" required autocomplete="name" placeholder="Full name"></div>' : ""}
+            <div class="field full"><label for="accountEmail">Email address</label><input id="accountEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+            ${!isSignin && isMechanic ? '<div class="field full"><label for="shopName">Workshop name</label><input id="shopName" name="shop" required placeholder="Your motorcycle shop"></div><div class="field"><label for="shopLocation">City or neighborhood</label><input id="shopLocation" name="location" required placeholder="Your area"></div><div class="field"><label for="shopPhone">Phone number</label><input id="shopPhone" name="phone" type="tel" required autocomplete="tel" placeholder="Your contact number"></div><div class="field full"><label for="shopServices">Services you offer</label><select id="shopServices" name="services" multiple size="4" required aria-describedby="serviceHint"><option>Oil service</option><option>Engine repair</option><option>Brakes</option><option>Tyres</option><option>Electrical</option><option>Diagnostics</option></select></div><div class="field full" id="serviceHint" style="font-size:10px;color:#6f7770">Select one or more services (Ctrl or Cmd + click).</div>' : ""}
+          </div>
+          <p class="form-note">${isSignin ? "This demo recognizes accounts saved in this browser." : "This is a local demo. Your profile is saved only in this browser and is not sent to a server."}</p>
+          <button class="button form-submit" type="submit">${isSignin ? "Sign in" : isMechanic ? "Create mechanic profile" : "Create customer account"}</button>
+        </form>`);
+    }
+
+    function bookingForm(mechanic) {
+      const customer = currentUser && currentUser.role === "customer" ? currentUser : null;
+      openModal(`
+        <p class="modal-kicker">Send a repair request</p>
+        <h2 id="modalTitle">Contact ${esc(mechanic.name)}</h2>
+        <p class="modal-intro">${esc(mechanic.shop)} · ${esc(mechanic.location)}. Share a few details and they can follow up with you.</p>
+        <form id="bookingForm" data-mechanic-id="${esc(mechanic.id)}">
+          <div class="form-grid">
+            <div class="field"><label for="requestName">Your name</label><input id="requestName" name="name" required autocomplete="name" value="${customer ? esc(customer.name) : ""}"></div>
+            <div class="field"><label for="requestEmail">Email address</label><input id="requestEmail" name="email" type="email" required autocomplete="email" value="${customer ? esc(customer.email) : ""}"></div>
+            <div class="field"><label for="requestMotorcycle">Motorcycle type</label><select id="requestMotorcycle" name="motorcycle" required><option value="">Choose motorcycle type</option><option>Sport</option><option>Cruiser</option><option>Touring / adventure</option><option>Commuter</option><option>Scooter</option><option>Dirt bike</option><option>Other</option></select></div>
+            <div class="field"><label for="requestService">What needs fixing?</label><select id="requestService" name="service" required><option value="">Choose a service</option>${[...new Set(mechanic.services)].map((service) => `<option>${esc(service)}</option>`).join("")}<option>Not sure yet</option></select></div>
+            <div class="field full"><label for="requestDetails">What needs attention?</label><textarea id="requestDetails" name="details" required placeholder="Describe the issue with your motorcycle"></textarea></div>
+          </div>
+          <p class="form-note">Your request is saved in this browser demo; no email or notification is sent.</p>
+          <button class="button form-submit" type="submit">Send repair request</button>
+        </form>`);
+    }
+
+    document.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-action]");
+      if (action) {
+        if (action.dataset.action === "signin") registrationForm("customer", "signin");
+        if (action.dataset.action === "register-mechanic") registrationForm("mechanic");
+        return;
+      }
+      const book = event.target.closest("[data-book]");
+      if (book) {
+        const mechanic = mechanics.find((item) => item.id === book.dataset.book);
+        if (mechanic && currentUser?.role === "customer") bookingForm(mechanic);
+        else if (mechanic) {
+          pendingMechanicId = mechanic.id;
+          registrationForm("customer");
+        }
+        return;
+      }
+      const roleButton = event.target.closest("[data-role]");
+      if (roleButton) { registrationForm(roleButton.dataset.role); return; }
+      if (event.target.closest("[data-close]") || event.target === backdrop) closeModal();
+    });
+
+    document.addEventListener("submit", (event) => {
+      if (event.target.id === "accountForm") {
+        event.preventDefault();
+        const form = event.target;
+        const data = new FormData(form);
+        const role = form.dataset.roleValue;
+        if (form.dataset.mode === "signin") {
+          const user = getStored("mech-motorcycle-user", null);
+          if (!user || user.email.toLowerCase() !== String(data.get("email")).toLowerCase()) {
+            showToast("No matching account found in this browser. Create an account to get started.");
+            return;
+          }
+          currentUser = user;
+          closeModal();
+          showToast(`Welcome back, ${user.name}.`);
+          if (user.role === "customer" && pendingMechanicId) {
+            const mechanic = mechanics.find((item) => item.id === pendingMechanicId);
+            pendingMechanicId = null;
+            if (mechanic) bookingForm(mechanic);
+          }
+          return;
+        }
+        const user = { name: String(data.get("name")).trim(), email: String(data.get("email")).trim(), role };
+        if (role === "mechanic") {
+          const services = data.getAll("services");
+          const newMechanic = { id: `m-${Date.now()}`, name: user.name, shop: String(data.get("shop")).trim(), location: `${String(data.get("location")).trim()} · local`, rating: "New", reviews: "", services, initials: user.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase(), verified: false };
+          const saved = getStored("mech-motorcycle-mechanics", []);
+          saved.push(newMechanic);
+          localStorage.setItem("mech-motorcycle-mechanics", JSON.stringify(saved));
+          mechanics.push(newMechanic);
+          renderMechanics();
+          user.shop = newMechanic.shop;
+          showToast("Your mechanic profile is live in this browser's directory.");
+        } else {
+          showToast("Your customer account is ready. Choose a motorcycle mechanic to send a request.");
+        }
+        currentUser = user;
+        localStorage.setItem("mech-motorcycle-user", JSON.stringify(user));
+        closeModal();
+        if (role === "customer" && pendingMechanicId) {
+          const mechanic = mechanics.find((item) => item.id === pendingMechanicId);
+          pendingMechanicId = null;
+          if (mechanic) bookingForm(mechanic);
+        }
+        return;
+      }
+      if (event.target.id === "bookingForm") {
+        event.preventDefault();
+        const form = event.target;
+        const data = new FormData(form);
+        const request = { id: `r-${Date.now()}`, mechanicId: form.dataset.mechanicId, name: String(data.get("name")).trim(), email: String(data.get("email")).trim(), motorcycle: data.get("motorcycle"), service: data.get("service"), details: String(data.get("details")).trim(), createdAt: new Date().toISOString() };
+        const requests = getStored("mech-motorcycle-requests", []);
+        requests.push(request);
+        localStorage.setItem("mech-motorcycle-requests", JSON.stringify(requests));
+        closeModal();
+        showToast("Request saved. This demo doesn't send it to the mechanic yet.");
+      }
+    });
+
+    document.getElementById("filters").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("active", chip === button));
+      renderMechanics();
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      activeLocation = document.getElementById("locationSearch").value.trim();
+      renderMechanics();
+      document.getElementById("mechanics").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("menuButton").addEventListener("click", (event) => {
+      const nav = document.getElementById("mainNav");
+      const open = nav.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+    document.getElementById("mainNav").addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        document.getElementById("mainNav").classList.remove("open");
+        document.getElementById("menuButton").setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && backdrop.classList.contains("open")) closeModal(); });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderMechanics();
+  </script>
+</body>
+</html>
